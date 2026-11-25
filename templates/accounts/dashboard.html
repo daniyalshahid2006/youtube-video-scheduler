@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Welcome, {{ user.username }}</h3>
+<div class="row g-3">
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-2">{{ product_count }}</div><div class="text-muted">Products</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-2">{{ video_count }}</div><div class="text-muted">Videos</div></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body">
+    <div class="fs-2">{{ scheduled_count }}</div><div class="text-muted">Scheduled</div></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body">
+    <div class="fs-2">{{ published_count }}</div><div class="text-muted">Published</div></div></div></div>
+  <div class="col-6 col-md-2"><div class="card text-center"><div class="card-body">
+    <div class="fs-2">{{ failed_count }}</div><div class="text-muted">Failed</div></div></div></div>
+</div>
+<p class="text-muted mt-4">Products, videos and scheduling pages come in the next days.</p>
+{% endblock %}
