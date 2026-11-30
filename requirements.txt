@@ -1,3 +1,7 @@
 Django>=5.2,<6.0
 Pillow
 python-dotenv
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+cryptography

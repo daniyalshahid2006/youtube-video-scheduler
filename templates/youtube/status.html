@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}YouTube{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm"><div class="card-body">
+      <h4 class="mb-3">YouTube connection</h4>
+      {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+      {% if account %}
+        <p class="mb-1">Connected channel: <strong>{{ account.channel_title }}</strong></p>
+        <p class="text-muted small">Connected {{ account.connected_at|date:"d M Y H:i" }}</p>
+        <form method="post" action="{% url 'youtube_disconnect' %}"
+              onsubmit="return confirm('Disconnect this channel?')">
+          {% csrf_token %}
+          <button class="btn btn-outline-danger">Disconnect</button>
+        </form>
+      {% else %}
+        <p class="text-muted">No channel connected yet.</p>
+        <a class="btn btn-danger" href="{% url 'youtube_connect' %}">Connect YouTube</a>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}
