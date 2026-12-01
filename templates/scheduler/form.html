@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Schedule a video{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:640px">
+  <h2>{% if post %}Edit schedule{% else %}Schedule a video{% endif %}</h2>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  {% if not videos %}
+    <p>You have no videos yet. <a href="{% url 'videos:upload' %}">Upload one first</a>.</p>
+  {% else %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Video</label>
+      <select name="video" class="form-select" required>
+        {% for v in videos %}<option value="{{ v.pk }}" {% if v.pk|stringformat:"s" == selected %}selected{% endif %}>{{ v.title }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Date and time (Pakistan time)</label>
+      <input type="datetime-local" name="when" value="{{ when_val }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Visibility</label>
+      <select name="visibility" class="form-select">
+        {% for c in visibility_choices %}<option value="{{ c }}" {% if c == vis %}selected{% endif %}>{{ c|capfirst }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-link" href="{% url 'scheduler:list' %}">Cancel</a>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

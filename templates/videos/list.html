@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Videos</h2>
+    <a class="btn btn-primary" href="{% url 'videos:upload' %}">Upload video</a>
+  </div>
+  <p class="text-muted small">Storage: {% if using_r2 %}Cloudflare R2{% else %}local disk (R2 keys not set){% endif %}</p>
+  {% if videos %}
+  <table class="table align-middle">
+    <thead><tr><th>Title</th><th>Product</th><th>Size</th><th>Uploaded</th><th>Preview</th><th></th></tr></thead>
+    <tbody>
+    {% for v in videos %}
+      <tr>
+        <td>{{ v.title }}</td>
+        <td>{% if v.product %}{{ v.product.title }}{% else %}-{% endif %}</td>
+        <td>{{ v.mb }} MB</td>
+        <td>{{ v.created_at|date:"d M Y H:i" }}</td>
+        <td>
+          <details>
+            <summary>Play</summary>
+            <video controls preload="none" width="320" src="{{ v.url }}"></video>
+          </details>
+        </td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-success" href="{% url 'scheduler:new' %}?video={{ v.pk }}">Schedule</a>
+          <form method="post" action="{% url 'videos:delete' v.pk %}" class="d-inline" onsubmit="return confirm('Delete this video?');">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No videos yet. Click <b>Upload video</b>.</p>
+  {% endif %}
+</div>
+{% endblock %}

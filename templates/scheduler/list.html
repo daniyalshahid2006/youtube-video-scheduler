@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Scheduled posts</h2>
+    <a class="btn btn-primary" href="{% url 'scheduler:new' %}">New schedule</a>
+  </div>
+  {% if posts %}
+  <table class="table align-middle">
+    <thead><tr><th>Video</th><th>When (Karachi)</th><th>Visibility</th><th>Status</th><th>Result</th><th></th></tr></thead>
+    <tbody>
+    {% for p in posts %}
+      <tr>
+        <td>{{ p.video.title }}</td>
+        <td>{{ p.scheduled_at|date:"d M Y H:i" }}</td>
+        <td>{{ p.visibility }}</td>
+        <td><span class="badge {% if p.status == 'published' %}bg-success{% elif p.status == 'failed' %}bg-danger{% elif p.status == 'processing' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ p.status }}</span></td>
+        <td>
+          {% if p.youtube_url %}<a href="{{ p.youtube_url }}" target="_blank">Watch on YouTube</a>{% endif %}
+          {% if p.error_message %}<span class="text-danger small">{{ p.error_message }}</span>{% endif %}
+        </td>
+        <td class="text-end">
+          {% if p.status == 'scheduled' %}
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'scheduler:edit' p.pk %}">Edit</a>
+            <form method="post" action="{% url 'scheduler:delete' p.pk %}" class="d-inline" onsubmit="return confirm('Delete this schedule?');">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          {% elif p.status == 'failed' %}
+            <form method="post" action="{% url 'scheduler:retry' p.pk %}" class="d-inline">
+              {% csrf_token %}<button class="btn btn-sm btn-warning">Retry</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Nothing scheduled yet. Click <b>New schedule</b>.</p>
+  {% endif %}
+</div>
+{% endblock %}

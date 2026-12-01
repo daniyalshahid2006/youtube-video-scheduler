@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Upload video{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:640px">
+  <h2>Upload video</h2>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Video file (mp4, mov, webm, mkv, avi)</label>
+      <input type="file" name="video" class="form-control" accept="video/*" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Title (this becomes the YouTube title)</label>
+      <input type="text" name="title" maxlength="100" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Product (optional, its description and tags are used on YouTube)</label>
+      <select name="product" class="form-select">
+        <option value="">-- none --</option>
+        {% for p in products %}<option value="{{ p.pk }}">{{ p.title }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary">Upload</button>
+    <a class="btn btn-link" href="{% url 'videos:list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
